@@ -1,0 +1,119 @@
+/* Celular e tela de toque. Carrega por último para sobrescrever os outros arquivos. */
+
+/* --- telas estreitas (celular em pé, tablet pequeno) ---------------------- */
+
+@media (max-width: 760px) {
+  body {
+    /* espaço para a barra fixa de tocar/gravar lá embaixo */
+    padding: 18px 10px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .topo { margin-bottom: 16px; }
+  .sub { font-size: 11px; }
+
+  /* Tocar e gravar ficam presos no rodapé da tela, sempre ao alcance do dedão. */
+  .botao-play,
+  .botao-rec {
+    position: fixed;
+    z-index: 70;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    min-height: 54px;
+    font-size: 15px;
+  }
+  /* botão não estica com left+right: a largura vai explícita */
+  .botao-play { left: 10px; width: calc(62% - 15px); }
+  .botao-rec { right: 10px; width: calc(38% - 15px); }
+
+  /* select com opção de nome comprido não pode empurrar a página para o lado */
+  select { max-width: 100%; }
+
+  /* Controles do transporte em duas colunas, os sliders ocupando a linha toda. */
+  .transporte {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .transporte .controle { justify-content: space-between; min-width: 0; }
+  .transporte .controle select { flex: 1; min-width: 0; }
+  .transporte .controle:has(input[type="range"]) { grid-column: span 2; }
+  .controle input[type="range"] { flex: 1; width: auto; min-width: 0; }
+  .transporte .chave { grid-column: span 2; }
+
+  .pads { grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+  .pad { min-height: 88px; }
+
+  .sequenciador,
+  .bateria,
+  .harmonia { padding: 12px 10px; margin-bottom: 16px; }
+
+  /* As grades cabem inteiras na largura: nada de rolar para o lado
+     (as células bloqueiam o gesto de rolar para dar para pintar arrastando). */
+  .grade-wrap { overflow: visible; }
+  .grade {
+    grid-template-columns: 32px repeat(16, minmax(0, 1fr));
+    gap: 2px;
+    min-width: 0;
+  }
+  .grade-bat { grid-template-columns: 50px repeat(16, minmax(0, 1fr)); min-width: 0; }
+  .rotulo { height: 30px; padding-right: 4px; font-size: 9px; }
+  .rotulo-bat { height: 30px; padding: 0 4px; font-size: 9px; letter-spacing: 0; }
+  .celula { height: 30px; border-radius: 3px; }
+  .celula.bat { height: 30px; }
+  /* um respiro a cada tempo, para achar os 4 tempos do compasso */
+  .celula[data-passo="4"],
+  .celula[data-passo="8"],
+  .celula[data-passo="12"] { margin-left: 3px; }
+
+  .paginas { width: 100%; }
+  .pagina { flex: 1; min-height: 32px; font-size: 12px; }
+
+  .sequenciador-topo .controle { flex: 1 1 140px; }
+  .sequenciador-topo .controle select { flex: 1; min-width: 0; }
+
+  /* Editor de acorde em grade: raiz e tipo / duração / baixo / os 4 botões. */
+  .editor {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .editor > span { align-self: center; }
+  .editor #qualidade { grid-column: span 2; }
+  .editor .controle { grid-column: span 4; min-width: 0; }
+  .editor .controle select { flex: 1; min-width: 0; }
+  .editor select { min-width: 0; }
+  .editor .botao-mini { min-height: 40px; font-size: 15px; }
+
+  /* Trilha com 2 compassos por linha: os acordes ficam com o dobro da largura. */
+  .trilha { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+  .harmonia-topo .acoes { width: 100%; }
+  .harmonia-topo .controle { flex: 1 1 100%; min-width: 0; }
+  .harmonia-topo .controle select { flex: 1; min-width: 0; width: 100%; }
+
+  .rodape { flex-direction: column; align-items: stretch; }
+  .rodape .acoes .botao-mini { flex: 1 1 30%; }
+  #status { flex-basis: 100%; }
+
+  .mascote { height: 130px; margin-top: 18px; }
+}
+
+/* --- dedo em vez de mouse ------------------------------------------------- */
+
+@media (pointer: coarse) {
+  /* Abaixo de 16px o iPhone dá zoom sozinho ao tocar num select. */
+  select { font-size: 16px; padding: 7px 8px; }
+  .botao-mini { min-height: 36px; padding: 8px 12px; font-size: 12px; }
+  .chave input { width: 22px; height: 22px; }
+
+  /* Sem teclado físico, as letrinhas dos pads só ocupam espaço. */
+  .pad .tecla { display: none; }
+}
+
+/* Sem mouse, o :hover "gruda" depois do toque: desliga os efeitos de passar por cima. */
+@media (hover: none) {
+  .paleta button:hover { transform: none; border-color: var(--linha); }
+  .paleta button.sel:hover { border-color: var(--ambar); }
+  .celula:hover { border-color: #2b2b3d; }
+  .botao-mini:hover { border-color: var(--linha); }
+}

@@ -1,0 +1,159 @@
+/* Base: cores, página, cabeçalho, transporte, botões e controles comuns. */
+
+:root {
+  --bg: #111119;
+  --panel: #1a1a25;
+  --panel2: #22222f;
+  --linha: #34344a;
+  --tinta: #f3ead9;
+  --fraco: #8d89a0;
+  --ambar: #f2b13c;
+  --turquesa: #5cd0bd;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 28px clamp(14px, 4vw, 48px) 40px;
+  background: radial-gradient(circle at 50% -10%, #1d1d2b 0%, var(--bg) 55%) fixed;
+  color: var(--tinta);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app { max-width: 1080px; margin: 0 auto; }
+
+.topo { border-bottom: 1px solid var(--linha); padding-bottom: 14px; margin-bottom: 20px; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(21px, 4vw, 33px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 span { color: var(--ambar); }
+
+.sub { margin: 6px 0 0; color: var(--fraco); font-size: 12px; letter-spacing: 0.06em; }
+
+.transporte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 24px;
+}
+
+.botao-play {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ambar);
+  color: #1a1205;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a5613;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
+}
+.botao-play:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a5613; }
+.botao-play[aria-pressed="true"] { background: var(--turquesa); box-shadow: 0 4px 0 #1d6b60; }
+
+.controle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fraco);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.controle output { min-width: 2.2em; text-align: right; color: var(--tinta); }
+
+select {
+  padding: 6px 8px;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 12px;
+}
+
+input[type="range"] { width: 110px; accent-color: var(--ambar); }
+
+.chave {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fraco);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.chave input { width: 16px; height: 16px; accent-color: var(--turquesa); }
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 22px;
+  color: var(--fraco);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.rodape b { color: var(--tinta); font-weight: 600; }
+
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.botao-rec {
+  padding: 11px 16px;
+  border: 1px solid #5b2b38;
+  border-radius: 8px;
+  background: #2a1720;
+  color: #e88a9b;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #160a10;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s, color 0.15s;
+}
+.botao-rec:active { transform: translateY(2px); box-shadow: 0 1px 0 #160a10; }
+.botao-rec[aria-pressed="true"] { background: #d94b63; color: #fff; box-shadow: 0 3px 0 #7c2434; }
+
+.botao-mini {
+  padding: 6px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--panel2);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.botao-mini:hover { border-color: var(--fraco); }
+.botao-mini:disabled { opacity: 0.35; cursor: default; }
+.botao-mini:disabled:hover { border-color: var(--linha); }
+
+.etiqueta {
+  color: var(--fraco);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.etiqueta b, .etiqueta span { color: var(--ambar); }
+
+.dica { margin: 10px 0 0; color: var(--fraco); font-size: 10px; letter-spacing: 0.03em; }
+
+#status { color: var(--fraco); font-size: 10px; letter-spacing: 0.04em; }
+#status.salvo { color: var(--turquesa); }
+
+:focus-visible { outline: 2px solid var(--turquesa); outline-offset: 3px; }

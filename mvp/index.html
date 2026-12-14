@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111119">
+  <title>Teclado Sonoro · escala</title>
+  <link rel="icon" href="pokemon.png" type="image/png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pads.css">
+  <link rel="stylesheet" href="css/grades.css">
+  <link rel="stylesheet" href="css/harmonia.css">
+  <link rel="stylesheet" href="css/nyan.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <h1>teclado sonoro <span>· escala</span></h1>
+      <p class="sub">pads afinados · progressão sua · bateria e melodia na grade</p>
+    </header>
+
+    <section class="transporte" aria-label="Transporte">
+      <button id="play" class="botao-play" type="button" aria-pressed="false">▶ tocar</button>
+      <button id="rec" class="botao-rec" type="button" aria-pressed="false">● gravar</button>
+      <label class="controle">bpm
+        <input id="bpm" type="range" min="50" max="160" step="1" value="72">
+        <output id="bpmOut" for="bpm">72</output>
+      </label>
+      <label class="controle">tom <select id="tom"></select></label>
+      <label class="controle">escala <select id="escala"></select></label>
+      <label class="controle">oitava <select id="oitava"></select></label>
+      <label class="controle">volume
+        <input id="volume" type="range" min="0" max="100" step="1" value="80">
+      </label>
+      <label class="chave"><input id="seguro" type="checkbox"> só tons do acorde</label>
+    </section>
+
+    <section class="pads" id="pads" aria-label="Pads"></section>
+
+    <section class="sequenciador" aria-label="Melodia">
+      <div class="sequenciador-topo">
+        <div class="etiqueta">melodia · compasso <b id="barraEdit">1</b> · <span id="acordeEdit">Cmaj7</span></div>
+        <div class="paginas" id="paginas" aria-label="Compasso da melodia"></div>
+        <div class="acoes">
+          <button id="gerarMelodia" class="botao-mini" type="button" title="preenche os 8 compassos com uma melodia nova">🎲 melodia</button>
+          <button id="repetir" class="botao-mini" type="button">repetir em todos</button>
+          <button id="limparBarra" class="botao-mini" type="button">limpar compasso</button>
+        </div>
+      </div>
+      <div class="grade-wrap">
+        <div class="grade" id="grade" role="group" aria-label="Grade de melodia"></div>
+      </div>
+      <p class="dica">clique numa célula para colocar a nota e de novo para tirar · arraste para pintar várias · ligue ● gravar e toque nos pads</p>
+    </section>
+
+    <section class="bateria" aria-label="Bateria">
+      <div class="sequenciador-topo">
+        <div class="etiqueta">bateria · <span>o baixo toca junto com o bumbo</span></div>
+        <label class="controle">swing
+          <input id="swing" type="range" min="0" max="60" step="1" value="18">
+          <output id="swingOut" for="swing">18</output>
+        </label>
+        <label class="controle">groove <select id="batGroove"></select></label>
+        <div class="acoes">
+          <button id="batLimpar" class="botao-mini" type="button">limpar</button>
+        </div>
+      </div>
+      <div class="grade-wrap">
+        <div class="grade grade-bat" id="gradeBat" role="group" aria-label="Grade de bateria"></div>
+      </div>
+    </section>
+
+    <section class="harmonia" aria-label="Harmonia">
+      <div class="harmonia-topo">
+        <div class="acoes">
+          <label class="controle">progressão <select id="preset"></select></label>
+          <button id="gerarEsboco" class="botao-mini" type="button" title="troca progressão, melodia, bateria e swing por um esboço novo (dá pra desfazer)">🎲 esboço</button>
+          <button id="salvarPreset" class="botao-mini" type="button" title="guardar esta progressão no menu">salvar como minha</button>
+          <button id="excluirPreset" class="botao-mini" type="button" hidden>excluir</button>
+        </div>
+        <div class="etiqueta">loop de <b id="totalLoop">8</b></div>
+      </div>
+      <div class="editor">
+        <span>acorde <b id="compassoAtual">1</b></span>
+        <select id="raiz" aria-label="Raiz do acorde"></select>
+        <select id="qualidade" aria-label="Qualidade do acorde"></select>
+        <label class="controle">dura <select id="duracao" aria-label="Duração do acorde"></select></label>
+        <label class="controle">baixo <select id="baixo" aria-label="Nota do baixo"></select></label>
+        <button id="addCompasso" class="botao-mini" type="button" title="adicionar acorde depois deste">+</button>
+        <button id="rmCompasso" class="botao-mini" type="button" title="remover acorde">−</button>
+        <button id="moverEsq" class="botao-mini" type="button" title="mover para a esquerda">◀</button>
+        <button id="moverDir" class="botao-mini" type="button" title="mover para a direita">▶</button>
+      </div>
+      <div class="paleta" id="paleta" aria-label="Acordes do tom"></div>
+      <div class="trilha" id="trilha"></div>
+      <div class="ritmo">
+        <div class="sequenciador-topo">
+          <div class="etiqueta">ritmo do acorde · <span>cada toque dura até o próximo</span></div>
+          <label class="controle">padrão <select id="ritmoPadrao"></select></label>
+          <label class="controle">toque <select id="toque">
+            <option value="bloco">acorde inteiro</option>
+            <option value="arpUp">arpejo ↑</option>
+            <option value="arpDown">arpejo ↓</option>
+            <option value="arpUpDown">arpejo ↑↓</option>
+          </select></label>
+          <label class="controle">duração
+            <input id="gate" type="range" min="10" max="100" step="1" value="100">
+            <output id="gateOut" for="gate">100%</output>
+          </label>
+        </div>
+        <div class="grade-wrap">
+          <div class="grade grade-bat" id="gradeRitmo" role="group" aria-label="Ritmo do acorde"></div>
+        </div>
+      </div>
+      <div class="harmonia-topo banco-topo">
+        <label class="controle">ideia <select id="banco"></select></label>
+        <div class="acoes">
+          <button id="salvarIdeia" class="botao-mini" type="button">salvar ideia</button>
+          <button id="novaIdeia" class="botao-mini" type="button">nova ideia</button>
+          <button id="excluirIdeia" class="botao-mini" type="button">excluir</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <span><b>a s d j k l q u</b> tocam os pads · espaço liga e desliga · feito por shadowy</span>
+      <div class="acoes">
+        <span id="status">salvo neste navegador</span>
+        <button id="desfazer" class="botao-mini" type="button" title="desfazer (Ctrl+Z)" disabled>↶ desfazer</button>
+        <button id="refazer" class="botao-mini" type="button" title="refazer (Ctrl+Shift+Z)" disabled>↷ refazer</button>
+        <button id="exportar" class="botao-mini" type="button">exportar</button>
+        <button id="importarBtn" class="botao-mini" type="button">importar</button>
+        <button id="apagar" class="botao-mini" type="button">apagar</button>
+        <input id="arquivo" type="file" accept="application/json" hidden>
+      </div>
+    </footer>
+
+    <div class="mascote" id="mascote" aria-hidden="true">
+      <img class="nyan-parado" src="NyanCatParado.png" alt="">
+      <img class="nyan-correndo" src="../NyanCat.gif" alt="">
+    </div>
+  </main>
+
+  <div class="nyan-tela" id="nyanTela" aria-hidden="true">
+    <img class="nyan-voador voo-1" src="../NyanCat.gif" alt="">
+    <img class="nyan-voador voo-2" src="../NyanCat.gif" alt="">
+    <img class="nyan-voador voo-3" src="../NyanCat.gif" alt="">
+  </div>
+
+  <!-- teoria musical e áudio (cada um expõe um objeto global: Teoria, Som, Motor) -->
+  <script src="js/teoria.js"></script>
+  <script src="js/audio/som.js"></script>
+  <script src="js/audio/motor.js"></script>
+  <!-- interface: dividem o mesmo escopo, nesta ordem; inicio.js monta a página -->
+  <script src="js/app/base.js"></script>
+  <script src="js/app/persistencia.js"></script>
+  <script src="js/app/harmonia.js"></script>
+  <script src="js/app/bateria.js"></script>
+  <script src="js/app/melodia.js"></script>
+  <script src="js/app/inicio.js"></script>
+</body>
+</html>

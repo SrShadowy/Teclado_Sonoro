@@ -1,0 +1,102 @@
+/* Harmonia: editor de acorde, paleta de graus, trilha da progressão e banco de ideias. */
+
+.harmonia {
+  padding: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.harmonia-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  margin-bottom: 14px;
+}
+
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+  color: var(--fraco);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.editor b { color: var(--ambar); font-size: 13px; }
+
+/* Paleta: acordes diatônicos do tom atual, um clique troca o acorde selecionado. */
+.paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.paleta button {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 7px;
+  background: var(--panel2);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.1s, background 0.1s, transform 0.07s;
+}
+.paleta button:hover { border-color: var(--ambar); transform: translateY(-1px); }
+.paleta button .grau {
+  color: var(--fraco);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.paleta button.sel {
+  border-color: var(--ambar);
+  background: #3a2f1b;
+  box-shadow: inset 0 0 0 1px rgba(242, 177, 60, 0.4);
+}
+.paleta button.sel .grau { color: var(--ambar); }
+
+.banco-topo {
+  margin-top: 16px;
+  margin-bottom: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+}
+
+/* 16 colunas = 4 compassos por linha; cada acorde ocupa tantas colunas quantos tempos dura. */
+.trilha {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 6px;
+}
+.trilha .compasso { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compasso .baixo { color: var(--fraco); font-size: 11px; }
+
+.compasso {
+  padding: 10px 6px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, color 0.12s;
+}
+.compasso small {
+  display: block;
+  margin-top: 3px;
+  color: var(--fraco);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.compasso.sel { border-color: var(--tinta); }
+.compasso.atual { background: rgba(242, 177, 60, 0.16); border-color: var(--ambar); color: var(--ambar); }

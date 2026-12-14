@@ -1,0 +1,58 @@
+/* Pads: os 8 botões coloridos afinados na escala. */
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.pad {
+  position: relative;
+  min-height: 104px;
+  padding: 14px 10px 10px;
+  border: 0;
+  border-radius: 12px;
+  color: #101018;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  filter: saturate(0.85) brightness(0.85);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.07s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.pad:nth-child(1) { background: #5fd3e6; }
+.pad:nth-child(2) { background: #7ed957; }
+.pad:nth-child(3) { background: #ef7bb8; }
+.pad:nth-child(4) { background: #f2d84b; }
+.pad:nth-child(5) { background: #5b8cf0; }
+.pad:nth-child(6) { background: #3fbfa0; }
+.pad:nth-child(7) { background: #ef5d6a; }
+.pad:nth-child(8) { background: #f0954a; }
+
+.pad .nota { display: block; font-size: clamp(15px, 1.8vw, 20px); font-weight: 700; }
+.pad .grau { display: block; margin-top: 2px; font-size: 10px; opacity: 0.6; }
+.pad .tecla {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  padding: 0 4px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+.pad.no-acorde {
+  filter: saturate(1) brightness(1.02);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.pad.tocando {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 2px #fff, 0 0 22px rgba(255, 255, 255, 0.35);
+}
+
+.pads.seguro .pad:not(.no-acorde) { opacity: 0.42; }
