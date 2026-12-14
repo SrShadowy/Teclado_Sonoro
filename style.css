@@ -69,3 +69,87 @@
       margin-left: 42%;
     border: 1px solid rgb(255, 255, 255);
   }
+
+.botao {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    margin: 16px auto;
+    padding: 10px 16px;
+    border: 1px solid #34344a;
+    border-radius: 6px;
+    background: #22222f;
+    box-shadow: 0 3px 0 #0b0b12;
+    color: #f3ead9;
+    font: 700 13px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: transform 0.06s, box-shadow 0.06s, border-color 0.15s, color 0.15s;
+}
+
+.botao::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 110px;
+    height: 50px;
+    background: transparent url("NyanCat.gif") center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.85);
+    transition: opacity 0.15s;
+}
+
+.botao:hover,
+.botao:focus-visible {
+    border-color: #f2b13c;
+    color: #f2b13c;
+}
+
+.botao:hover::after,
+.botao:focus-visible::after {
+    opacity: 1;
+    animation: nyan-orbita 2.4s linear infinite;
+}
+
+@keyframes nyan-orbita {
+    0% { transform: translate(-50%, -50%) translate(0, -62px) rotate(0deg); }
+    12.5% { transform: translate(-50%, -50%) translate(75px, -44px) rotate(45deg); }
+    25% { transform: translate(-50%, -50%) translate(106px, 0) rotate(90deg); }
+    37.5% { transform: translate(-50%, -50%) translate(75px, 44px) rotate(135deg); }
+    50% { transform: translate(-50%, -50%) translate(0, 62px) rotate(180deg); }
+    62.5% { transform: translate(-50%, -50%) translate(-75px, 44px) rotate(225deg); }
+    75% { transform: translate(-50%, -50%) translate(-106px, 0) rotate(270deg); }
+    87.5% { transform: translate(-50%, -50%) translate(-75px, -44px) rotate(315deg); }
+    100% { transform: translate(-50%, -50%) translate(0, -62px) rotate(360deg); }
+}
+
+.botao:focus-visible {
+    outline: 2px solid #5cd0bd;
+    outline-offset: 3px;
+}
+
+.botao:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0b0b12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botao,
+    .botao::after {
+        transition: none;
+    }
+
+    .botao::after {
+        background-image: url("mvp/NyanCatParado.png");
+    }
+
+    .botao:hover::after,
+    .botao:focus-visible::after {
+        animation: none;
+        transform: translate(-50%, -50%) translateY(-62px);
+    }
+}
