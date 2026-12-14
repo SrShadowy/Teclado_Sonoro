@@ -26,22 +26,51 @@ window.Som = (() => {
     return buffer;
   }
 
+  // Limitador próprio no lugar do DynamicsCompressorNode. O compressor nativo tem um
+  // algoritmo diferente em cada navegador (no Chrome ele ainda soma ~+3 dB de ganho
+  // automático), então o mesmo código soava diferente no Firefox e no Chrome.
+  // Aqui é só uma curva fixa: linear até LIMIAR e saturação suave (tanh) acima,
+  // com o mesmo ganho de compensação que o Chrome dava. Sai igual em todo lugar.
+  const COMPENSACAO = 1.44; // +3,2 dB, medido no compressor do Chrome
+  const LIMIAR = 0.5;       // até aqui o sinal passa intacto
+  const TETO = 0.98;        // o máximo que sai, sem estourar
+  const FAIXA = 4;          // a curva cobre sinais de −4 a +4
+
+  function saturar(x) {
+    const a = Math.abs(x);
+    if (a <= LIMIAR) return x;
+    const resto = TETO - LIMIAR;
+    return Math.sign(x) * (LIMIAR + resto * Math.tanh((a - LIMIAR) / resto));
+  }
+
+  function criarLimitador() {
+    // O WaveShaper só lê entradas de −1 a 1: reduz por FAIXA antes e a curva desfaz isso.
+    const entrada = ctx.createGain();
+    entrada.gain.value = COMPENSACAO / FAIXA;
+    const curva = new Float32Array(4097);
+    for (let i = 0; i < curva.length; i++) {
+      const x = (i / (curva.length - 1)) * 2 - 1;
+      curva[i] = saturar(x * FAIXA);
+    }
+    const formador = ctx.createWaveShaper();
+    formador.curve = curva;
+    // Sem oversampling: o reamostrador também muda de navegador para navegador.
+    formador.oversample = 'none';
+    entrada.connect(formador);
+    return { entrada, saida: formador };
+  }
+
   function init() {
     if (ctx) return ctx;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     ctx = new Ctx();
 
-    const limiter = ctx.createDynamicsCompressor();
-    limiter.threshold.value = -10;
-    limiter.knee.value = 8;
-    limiter.ratio.value = 5;
-    limiter.attack.value = 0.004;
-    limiter.release.value = 0.22;
-    limiter.connect(ctx.destination);
+    const limiter = criarLimitador();
+    limiter.saida.connect(ctx.destination);
 
     master = ctx.createGain();
     master.gain.value = volume;
-    master.connect(limiter);
+    master.connect(limiter.entrada);
 
     tone = ctx.createBiquadFilter();
     tone.type = 'lowpass';
